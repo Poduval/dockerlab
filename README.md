@@ -7,7 +7,7 @@
   <img alt="Docker" src="https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white">
   <img alt="Aspire" src="https://img.shields.io/badge/.NET%20Aspire-AppHost-512BD4?logo=dotnet&logoColor=white">
   <img alt="Services" src="https://img.shields.io/badge/images-7-brightgreen">
-  <img alt="Docker Hub" src="https://img.shields.io/badge/Docker%20Hub-rakeshpoduval-1D63ED?logo=docker&logoColor=white">
+  <a href="https://hub.docker.com/u/rakeshpoduval"><img alt="Docker Hub" src="https://img.shields.io/badge/Docker%20Hub-rakeshpoduval-1D63ED?logo=docker&logoColor=white"></a>
 </p>
 
 One folder per experiment, one image per folder. 🧪
@@ -31,6 +31,8 @@ One folder per experiment, one image per folder. 🧪
 | 🌀 | [airflow](apps/airflow) | app | orchestration | 8080 | local | Apache Airflow (standalone) |
 
 `scripts/list.sh` prints this table from the `service.yaml` files.
+
+🐳 Published images are on Docker Hub: **[hub.docker.com/u/rakeshpoduval](https://hub.docker.com/u/rakeshpoduval)**. Pull one directly, for example `docker pull rakeshpoduval/rplumber:latest`. Images marked `local` are not published; build them with `scripts/build.sh`.
 
 ## 🚀 Quick start
 
