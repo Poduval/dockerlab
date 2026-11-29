@@ -2,6 +2,11 @@
 # Layers: dockerlab/r-base -> this image (see ../../scripts/build.sh)
 FROM dockerlab/r-base:latest
 
+LABEL org.opencontainers.image.title="rakeshpoduval/rserve" \
+      org.opencontainers.image.description="Rserve on R 4.5.0 (no auth: publish on localhost only)" \
+      org.opencontainers.image.source="https://github.com/Poduval/dockerlab/tree/main/services/rserve" \
+      org.opencontainers.image.url="https://hub.docker.com/r/rakeshpoduval/rserve"
+
 ## Non-root user that runs the service (home dir for linked volumes)
 RUN useradd rserve \
 	&& mkdir /home/rserve \

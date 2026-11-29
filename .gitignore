@@ -2,14 +2,8 @@
 .Rhistory
 .RData
 .Ruserdata
-resquisse/.Rprofile
-resquisse/renv
-resquisse/resquisse.Rproj
-radiant/.Rprofile
-radiant/renv
 rserve/.Rprofile
 rserve/renv
-radiant/radiant.Rproj
 .DS_Store
 
 # dotnet / Aspire

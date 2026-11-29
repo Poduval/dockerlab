@@ -17,14 +17,6 @@ bool On(string stack) => stacks.Contains("all") || stacks.Contains(stack);
 // ---- r: R 4.5.0 images -------------------------------------------------
 if (On("r"))
 {
-    builder.AddDockerfile("radiant", "../apps/radiant")
-        .WithHttpEndpoint(targetPort: 8080)
-        .WithHttpHealthCheck("/");
-
-    builder.AddDockerfile("resquisse", "../apps/resquisse")
-        .WithHttpEndpoint(targetPort: 8000)
-        .WithHttpHealthCheck("/");
-
     builder.AddDockerfile("rplumber", "../services/rplumber")
         .WithHttpEndpoint(targetPort: 8000)
         .WithHttpHealthCheck("/health");

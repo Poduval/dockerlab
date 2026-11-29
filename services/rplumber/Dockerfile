@@ -2,6 +2,11 @@
 # Layers: dockerlab/r-base -> this image (see ../../scripts/build.sh)
 FROM dockerlab/r-base:latest
 
+LABEL org.opencontainers.image.title="rakeshpoduval/rplumber" \
+      org.opencontainers.image.description="plumber REST API on R 4.5.0" \
+      org.opencontainers.image.source="https://github.com/Poduval/dockerlab/tree/main/services/rplumber" \
+      org.opencontainers.image.url="https://hub.docker.com/r/rakeshpoduval/rplumber"
+
 # install the linux libraries needed for plumber
 RUN apt-get update -qq && apt-get install -y --no-install-recommends \
     git \

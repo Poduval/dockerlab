@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" role="img" aria-label="dockerlab">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2a4a"/>
+      <stop offset="1" stop-color="#1d63ed"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="220" rx="16" fill="url(#bg)"/>
+  <!-- container stack -->
+  <g transform="translate(70,48)" fill="#fff">
+    <g opacity=".95">
+      <rect x="0"   y="60" width="34" height="28" rx="3"/><rect x="40"  y="60" width="34" height="28" rx="3"/>
+      <rect x="80"  y="60" width="34" height="28" rx="3"/><rect x="120" y="60" width="34" height="28" rx="3"/>
+      <rect x="40"  y="28" width="34" height="28" rx="3"/><rect x="80"  y="28" width="34" height="28" rx="3"/>
+      <rect x="80"  y="-4" width="34" height="28" rx="3"/>
+    </g>
+    <path d="M-20 98 H190 C180 130 140 140 100 140 C50 140 0 128 -20 98 Z" opacity=".9"/>
+  </g>
+  <text x="300" y="108" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="68" font-weight="700" fill="#fff">dockerlab</text>
+  <text x="302" y="148" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="22" fill="#cfe0ff">A workbench of Dockerfiles for experimental containers</text>
+  <g font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#0b2a4a">
+    <rect x="302" y="168" width="64" height="26" rx="13" fill="#fff"/><text x="318" y="186">R 4.5</text>
+    <rect x="376" y="168" width="74" height="26" rx="13" fill="#fff"/><text x="391" y="186">LiteLLM</text>
+    <rect x="460" y="168" width="78" height="26" rx="13" fill="#fff"/><text x="475" y="186">Superset</text>
+    <rect x="548" y="168" width="74" height="26" rx="13" fill="#fff"/><text x="563" y="186">Airflow</text>
+    <rect x="632" y="168" width="70" height="26" rx="13" fill="#fff"/><text x="647" y="186">Aspire</text>
+  </g>
+</svg>
