@@ -4,9 +4,8 @@ FROM apache/superset:${SUPERSET_VERSION}
 
 USER root
 # the official image ships without a Postgres driver (metadata DB)
-RUN (uv pip install --python /app/.venv/bin/python psycopg2-binary 2>/dev/null) \
-    || /app/.venv/bin/python -m pip install psycopg2-binary \
-    && /app/.venv/bin/python -c "import psycopg2"
+RUN pip install --no-cache-dir psycopg2-binary \
+    && python -c "import psycopg2"
 COPY superset_config.py /app/pythonpath/superset_config.py
 COPY docker-init.sh /app/docker-init.sh
 RUN chmod +x /app/docker-init.sh
