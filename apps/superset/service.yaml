@@ -1,0 +1,11 @@
+name: superset
+category: bi
+lang: python
+base: none
+port: 8088
+protocol: http
+health_path: /health
+bind: 127.0.0.1
+version: 26.11.0
+env: SUPERSET_SECRET_KEY=dockerlab-dev-only-secret-key-change-me
+kind: app

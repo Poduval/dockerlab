@@ -1,0 +1,10 @@
+name: airflow
+category: orchestration
+lang: python
+base: none
+port: 8080
+protocol: http
+health_path: /health
+bind: 127.0.0.1
+version: 26.11.0
+kind: app

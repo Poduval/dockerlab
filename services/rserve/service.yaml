@@ -1,0 +1,9 @@
+name: rserve
+category: r
+lang: r
+base: r-legacy
+port: 6311
+protocol: rserve
+bind: 127.0.0.1
+version: 26.11.0
+kind: service

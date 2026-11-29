@@ -1,0 +1,11 @@
+name: litellm
+category: llm
+lang: python
+base: none
+port: 4000
+protocol: http
+health_path: /health/liveliness
+bind: 127.0.0.1
+version: 26.11.0
+env: LITELLM_MASTER_KEY=sk-local-dev
+kind: service

@@ -7,6 +7,13 @@ resquisse/renv
 resquisse/resquisse.Rproj
 radiant/.Rprofile
 radiant/renv
-rradiant/resquisse.Rproj
+rserve/.Rprofile
+rserve/renv
 radiant/radiant.Rproj
 .DS_Store
+
+# dotnet / Aspire
+bin/
+obj/
+.aspire/
+*.user
