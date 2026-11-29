@@ -4,7 +4,7 @@ FROM dockerlab/r-shiny:latest
 
 # 1 R packages from the lockfile (restored into the system library)
 COPY renv.lock ./renv.lock
-RUN Rscript -e 'renv::restore(lockfile = "renv.lock", library = .libPaths()[1], prompt = FALSE); stopifnot(requireNamespace('shiny', quietly = TRUE))'
+RUN Rscript -e 'renv::restore(lockfile = "renv.lock", library = .libPaths()[1], prompt = FALSE); stopifnot(requireNamespace("shiny", quietly = TRUE))'
 
 # 2 app files last, for layer caching
 RUN mkdir /R
