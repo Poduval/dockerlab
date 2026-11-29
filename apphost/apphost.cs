@@ -14,7 +14,7 @@ var stacks = (Environment.GetEnvironmentVariable("DOCKERLAB_STACKS") ?? "r")
     .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 bool On(string stack) => stacks.Contains("all") || stacks.Contains(stack);
 
-// ---- r: legacy R 3.6.3 images -------------------------------------------------
+// ---- r: R 4.5.0 images -------------------------------------------------
 if (On("r"))
 {
     builder.AddDockerfile("radiant", "../apps/radiant")

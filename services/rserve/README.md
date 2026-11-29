@@ -1,5 +1,5 @@
 # rserve
-Rserve 1.8-10 on R 3.6.3. Port 6311, its own binary protocol (not HTTP). Config: `configuration/Rserv.conf`.
+Rserve (CRAN snapshot of the base image) on R 4.5.0. Port 6311, its own binary protocol (not HTTP). Config: `configuration/Rserv.conf`.
 ```sh
 scripts/build.sh rserve
 docker run --rm -p 127.0.0.1:6311:6311 rserve:latest

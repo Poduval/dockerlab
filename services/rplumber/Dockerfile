@@ -1,10 +1,10 @@
-# plumber REST API on R 3.6.3
-# Layers: dockerlab/r-legacy -> this image (see ../../scripts/build.sh)
-FROM dockerlab/r-legacy:latest
+# plumber REST API on R 4.5.0
+# Layers: dockerlab/r-base -> this image (see ../../scripts/build.sh)
+FROM dockerlab/r-base:latest
 
 # install the linux libraries needed for plumber
 RUN apt-get update -qq && apt-get install -y --no-install-recommends \
-    git-core \
+    git \
     libssl-dev \
     libcurl4-openssl-dev \
     curl \
@@ -13,13 +13,8 @@ RUN apt-get update -qq && apt-get install -y --no-install-recommends \
     zlib1g-dev \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
-# install plumber from a dated CRAN snapshot (reproducible)
-# retried because gcc occasionally segfaults when this amd64 image is built under emulation (arm64 host);
-# already-installed dependencies are kept between attempts, and the build still fails if plumber is missing
-RUN for i in 1 2 3; do \
-      Rscript -e "install.packages('plumber', repos = 'https://packagemanager.posit.co/cran/2022-02-15', clean = TRUE)"; \
-      Rscript -e "quit(status = !requireNamespace('plumber', quietly = TRUE))" && exit 0; \
-    done; exit 1
+# plumber comes from the base image's dated CRAN snapshot (Posit binaries, reproducible)
+RUN Rscript -e "install.packages('plumber'); stopifnot(requireNamespace('plumber', quietly = TRUE))"
 
 # mount or copy your API as /app/plumber.R (a /health example is bundled)
 WORKDIR /app

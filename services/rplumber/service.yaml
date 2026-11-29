@@ -1,7 +1,7 @@
 name: rplumber
 category: r
 lang: r
-base: r-legacy
+base: r-base
 port: 8000
 protocol: http
 health_path: /health

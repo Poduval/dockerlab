@@ -1,5 +1,5 @@
 # resquisse
-esquisse (ggplot builder) as a Shiny app on R 3.6.3, packages from `renv.lock`. Port 8000.
+esquisse (ggplot builder) as a Shiny app on R 4.5.0, packages from `renv.lock`. Port 8000.
 ```sh
 scripts/build.sh resquisse
 docker run --rm -p 8000:8000 resquisse:latest   # http://localhost:8000/

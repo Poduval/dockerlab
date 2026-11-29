@@ -1,6 +1,6 @@
-# Rserve on R 3.6.3
-# Layers: dockerlab/r-legacy -> this image (see ../../scripts/build.sh)
-FROM dockerlab/r-legacy:latest
+# Rserve on R 4.5.0
+# Layers: dockerlab/r-base -> this image (see ../../scripts/build.sh)
+FROM dockerlab/r-base:latest
 
 ## Non-root user that runs the service (home dir for linked volumes)
 RUN useradd rserve \
@@ -14,7 +14,7 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/*
 
 ## install Rserve
-RUN R -e "install.packages('https://cran.r-project.org/src/contrib/Archive/Rserve/Rserve_1.8-10.tar.gz', repos = NULL, type = 'source', clean = TRUE); stopifnot(requireNamespace('Rserve', quietly = TRUE))"
+RUN R -e "install.packages('Rserve'); stopifnot(requireNamespace('Rserve', quietly = TRUE))"
 
 ## Rserve configuration
 ENV RSERVE_HOME /opt/rserve

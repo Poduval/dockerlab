@@ -1,7 +1,7 @@
 name: rserve
 category: r
 lang: r
-base: r-legacy
+base: r-base
 port: 6311
 protocol: rserve
 bind: 127.0.0.1

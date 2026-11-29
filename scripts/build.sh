@@ -4,16 +4,16 @@
 set -eu
 . "$(dirname "$0")/lib.sh"
 if [ "${1:-}" = bases ]; then   # build only the shared base images
-  docker build --rm -t dockerlab/r-legacy:latest "$DL_ROOT/bases/r-legacy"
+  docker build --rm -t dockerlab/r-base:latest "$DL_ROOT/bases/r-base"
   docker build --rm -t dockerlab/r-shiny:latest "$DL_ROOT/bases/r-shiny"; exit
 fi
 svc="${1:?usage: build.sh <service|bases> [version]}"; dir="$(svc_dir "$svc")"
 [ -n "$dir" ] || { echo "unknown service: $svc (known: $(svc_names | tr '\n' ' '))"; exit 2; }
 ver="${2:-$(svc_get "$svc" version latest)}"
 case "$(svc_get "$svc" base none)" in
-  r-shiny)  docker build --rm -t dockerlab/r-legacy:latest "$DL_ROOT/bases/r-legacy"
+  r-shiny)  docker build --rm -t dockerlab/r-base:latest "$DL_ROOT/bases/r-base"
             docker build --rm -t dockerlab/r-shiny:latest "$DL_ROOT/bases/r-shiny" ;;
-  r-legacy) docker build --rm -t dockerlab/r-legacy:latest "$DL_ROOT/bases/r-legacy" ;;
+  r-base) docker build --rm -t dockerlab/r-base:latest "$DL_ROOT/bases/r-base" ;;
 esac
 tags=(-t "$svc:latest"); [ "$ver" != latest ] && tags+=(-t "$svc:$ver")
 docker build --rm "${tags[@]}" "$dir"

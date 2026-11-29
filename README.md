@@ -6,7 +6,7 @@ A workbench of Dockerfiles for experimental containers: R apps, LLM gateways, BI
 
 | Name | Kind | Category | Port | Image | Notes |
 |---|---|---|---|---|---|
-| [radiant](apps/radiant) | app | r | 8080 | `rakeshpoduval/radiant` | Shiny analytics, R 3.6.3 |
+| [radiant](apps/radiant) | app | r | 8080 | `rakeshpoduval/radiant` | Shiny analytics, R 4.5.0 |
 | [resquisse](apps/resquisse) | app | r | 8000 | `rakeshpoduval/resquisse` | esquisse ggplot builder |
 | [rplumber](services/rplumber) | service | r | 8000 | `rakeshpoduval/rplumber` | plumber REST API |
 | [rserve](services/rserve) | service | r | 6311 | `rakeshpoduval/rserve` | Rserve, own protocol, no auth: localhost only |
@@ -19,15 +19,15 @@ A workbench of Dockerfiles for experimental containers: R apps, LLM gateways, BI
 ## Layout
 
 ```
-bases/r-legacy   rocker/r-ver:3.6.3 + Debian archive apt fix + non-root user
-bases/r-shiny    r-legacy + gdal/udunits + renv 0.14.0     (radiant, resquisse)
+bases/r-base     rocker/r-ver:4.5.0 (Ubuntu 24.04) + non-root user
+bases/r-shiny    r-base + gdal/udunits + renv                 (radiant, resquisse)
 apps/            <name>/{Dockerfile,README.md,service.yaml,...}  UI apps
 services/        <name>/{...}                                   backends / APIs
 apphost/         Aspire AppHost (apphost.cs) modelling the services
 scripts/         build.sh, list.sh, lib.sh
 ```
 
-R images build in layers: `r-legacy` -> `r-shiny` -> app. Superset, Airflow and LiteLLM build `FROM` their official upstream images (pinned by `ARG`), with a thin layer on top, so they have no shared base.
+R images build in layers: `r-base` -> `r-shiny` -> app. Superset, Airflow and LiteLLM build `FROM` their official upstream images (pinned by `ARG`), with a thin layer on top, so they have no shared base.
 
 ## Build and run
 

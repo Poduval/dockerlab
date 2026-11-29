@@ -1,10 +1,10 @@
-# esquisse (ggplot builder) on R 3.6.3
-# Layers: dockerlab/r-legacy -> dockerlab/r-shiny -> this image (see ../../scripts/build.sh)
+# esquisse (ggplot builder) on R 4.5.0
+# Layers: dockerlab/r-base -> dockerlab/r-shiny -> this image (see ../../scripts/build.sh)
 FROM dockerlab/r-shiny:latest
 
-# 1 R packages from the lockfile (dated Posit snapshot set by the base image)
+# 1 R packages from the lockfile (restored into the system library)
 COPY renv.lock ./renv.lock
-RUN Rscript -e 'renv::restore(lockfile = "renv.lock", clean = TRUE)'
+RUN Rscript -e 'renv::restore(lockfile = "renv.lock", library = .libPaths()[1], prompt = FALSE); stopifnot(requireNamespace('shiny', quietly = TRUE))'
 
 # 2 app files last, for layer caching
 RUN mkdir /R
