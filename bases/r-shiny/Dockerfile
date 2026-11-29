@@ -2,6 +2,8 @@
 # Child images COPY their renv.lock, run renv::restore and add the app.
 FROM dockerlab/r-base:latest
 
+# cmake + graphics/X11/glpk libs: the arm64 image has no Posit binaries, so packages like nloptr/textshaping compile from source
+# pandoc is needed at runtime by rmarkdown/knitr (radiant reports)
 RUN apt-get update -qq && apt-get -y --no-install-recommends install \
     libudunits2-dev \
     libgdal-dev \
@@ -14,9 +16,11 @@ RUN apt-get update -qq && apt-get -y --no-install-recommends install \
     libpng-dev \
     libjpeg-dev \
     libtiff-dev \
+    libx11-dev \
+    libglpk-dev \
+    pandoc \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
-# cmake + graphics libs: the arm64 image has no Posit binaries, so packages like nloptr/textshaping compile from source
 # renv from the image's dated CRAN snapshot (so renv's version is fixed by the base R tag)
 RUN Rscript -e 'install.packages("renv"); stopifnot(requireNamespace("renv", quietly = TRUE))'
 
