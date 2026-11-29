@@ -3,7 +3,7 @@
 FROM dockerlab/r-base:latest
 
 # cmake + graphics/X11/glpk libs: the arm64 image has no Posit binaries, so packages like nloptr/textshaping compile from source
-# pandoc is needed at runtime by rmarkdown/knitr (radiant reports)
+# pandoc is needed at runtime by rmarkdown/knitr (R Markdown reports)
 RUN apt-get update -qq && apt-get -y --no-install-recommends install \
     libudunits2-dev \
     libgdal-dev \
